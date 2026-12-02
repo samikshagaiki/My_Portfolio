@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #F8F3E9;
+  --color-surface: #FFF9EF;
+  --color-ink: #2D2926;
+  --color-ink-muted: #665D57;
+  --color-border: #2D2926;
+}
+
+.dark {
+  --color-canvas: #191817;
+  --color-surface: #252321;
+  --color-ink: #F5EFE4;
+  --color-ink-muted: #B8AEA3;
+  --color-border: #4A4540;
+}
+
+/* Strict Zero Gradients Policy */
+* {
+  background-image: none !important;
+}
+
+/* Exception for SVG pattern fills only (for grid lines) */
+svg, svg * {
+  background-image: initial !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Solid retro-tactile button depressions */
+.tactile-btn {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tactile-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #2D2926;
+}
+.dark .tactile-btn:hover {
+  box-shadow: 4px 4px 0px #4A4540;
+}
+.tactile-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #2D2926;
+}
+.dark .tactile-btn:active {
+  box-shadow: 1px 1px 0px #4A4540;
+}
+
+/* Custom solid scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F3E9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #191817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #AFC4D8;
+  border: 2px solid #2D2926;
+  border-radius: 0px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #829DB6;
+  border: 2px solid #4A4540;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E9BFAE;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #B98474;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
